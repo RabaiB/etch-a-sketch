@@ -14,7 +14,7 @@
 <script>
     const container = document.getElementById("container");
 
-
+    // Create grid of sketchBlock divs
     for (let row = 0; row < 16; row++) {
         for (let col = 0; col < 16; col++) {
         const block = document.createElement("div");
@@ -23,6 +23,18 @@
         container.appendChild(block);
         }
     }
+
+    const blockList = document.querySelectorAll(".sketchBlock");
+
+    console.log(blockList);
+
+    blockList.forEach(block => {
+        block.addEventListener('mouseenter', () => {
+        block.classList.add("active");
+        console.log(blockList);
+        });
+    });
+
 
 
 

@@ -1,6 +1,6 @@
 :root {
-    --container-width: 800px;
-    --block-size: 50px;
+    --container-width: 500px;
+    --block-size: calc(var(--container-width) / 16);
 }
 
 #container {
@@ -23,4 +23,8 @@
     width: var(--block-size);
 
     background-color: red;
+}
+
+.active {
+    background-color: blue!important;
 }
