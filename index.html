@@ -7,36 +7,62 @@
     <title>Document</title>
 </head>
 <body>
+    <div class="slideContainer">
+        <input type="range" min="16" max="100" value="16" class="slider" id="gridSlider">
+        <span id="gridSizeLabel">16x16</span>
+    </div>
     <div id="container">
     </div>
 </body>
 
 <script>
+    // Defines the number of blocks in a row.
+    let numOfBlock = 16;
+
     const container = document.getElementById("container");
 
-    // Create grid of sketchBlock divs
-    for (let row = 0; row < 16; row++) {
-        for (let col = 0; col < 16; col++) {
-        const block = document.createElement("div");
-        block.classList.add("sketchBlock");
-
-        container.appendChild(block);
-        }
+    // Change background color on hover
+    container.addEventListener('mouseover', (e) => {
+    if (e.target.matches('.sketchBlock')) {
+        e.target.classList.add('active');
     }
+    });
 
-    const blockList = document.querySelectorAll(".sketchBlock");
+    // Get user input on size of grid
+    const slider = document.querySelector("#gridSlider");
 
-    console.log(blockList);
+    slider.addEventListener('change', () => {
+        numOfBlock = slider.value;
 
-    blockList.forEach(block => {
-        block.addEventListener('mouseenter', () => {
-        block.classList.add("active");
-        console.log(blockList);
-        });
+        const label = document.querySelector("#gridSizeLabel");
+        label.innerHTML = `${slider.value} x ${slider.value}`;
+
+        createGrid();
     });
 
 
+    
+    // Create grid of sketchBlock divs
+    function createGrid() {
 
+        // Set new block width
+        document.documentElement.style.setProperty('--grid-division', numOfBlock);
+
+        // Delete old blocks
+        container.innerHTML = '';
+
+        // Create new blocks
+        for (let row = 0; row < numOfBlock; row++) {
+            for (let col = 0; col < numOfBlock; col++) {
+                const block = document.createElement("div");
+                block.classList.add("sketchBlock");
+
+                container.appendChild(block);
+                }
+            }
+    }
+
+    createGrid();
 
 </script>
 </html>

@@ -1,6 +1,7 @@
 :root {
     --container-width: 500px;
-    --block-size: calc(var(--container-width) / 16);
+    --grid-division: 16;
+    --block-size: calc(var(--container-width) / var(--grid-division));
 }
 
 #container {
@@ -14,7 +15,7 @@
 }
 
 #container .sketchBlock:nth-of-type(odd) {
-    background-color: darkred;
+    background-color: gray;
 
 }
 
@@ -22,7 +23,7 @@
     height: var(--block-size);
     width: var(--block-size);
 
-    background-color: red;
+    background-color: darkgray;
 }
 
 .active {
