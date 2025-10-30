@@ -1,0 +1,26 @@
+:root {
+    --container-width: 800px;
+    --block-size: 50px;
+}
+
+#container {
+    display: flex;
+    width: var(--container-width);
+
+    gap: 0;
+    flex-wrap: wrap;
+
+    vertical-align: top;
+}
+
+#container .sketchBlock:nth-of-type(odd) {
+    background-color: darkred;
+
+}
+
+.sketchBlock {
+    height: var(--block-size);
+    width: var(--block-size);
+
+    background-color: red;
+}
